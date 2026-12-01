@@ -213,6 +213,7 @@ import Base from '../layouts/Base.astro';
                 Something went wrong. Please email us directly at yogesh@anomalies.in
               </div>
 
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGbB_y-0x7gBsk4W" data-theme="dark" data-size="flexible"></div>
               <button
                 type="submit"
                 id="bp-submit"
@@ -262,6 +263,7 @@ import Base from '../layouts/Base.astro';
 
 </Base>
 
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
   const form = document.getElementById('blueprint-form') as HTMLFormElement;
   const submitBtn = document.getElementById('bp-submit') as HTMLButtonElement;
@@ -284,6 +286,7 @@ import Base from '../layouts/Base.astro';
       whatsappNumber: formData.get('whatsappNumber') || '',
       bottleneck: formData.get('bottleneck'),
       source: 'anomalies.in',
+      'cf-turnstile-response': formData.get('cf-turnstile-response') || '',
       stage: 'blueprint_request',
     };
 
@@ -312,6 +315,8 @@ import Base from '../layouts/Base.astro';
     } catch {
       errorMsg.classList.remove('hidden');
     } finally {
+      // A Turnstile token works once; get a fresh one for the next submit.
+      (window as any).turnstile?.reset();
       submitBtn.disabled = false;
       submitText.classList.remove('hidden');
       submitLoading.classList.add('hidden');
