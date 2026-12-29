@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://anomalies.in',
   integrations: [
     tailwind(),
-    sitemap(),
+    sitemap({ filter: (page) => !page.includes('/algo-desk/') }),
   ],
   build: {
     format: 'directory',

@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+const link = 'text-electric-400 hover:text-electric-500 underline';
+---
+
+<Base
+  title="Algo Desk App: Privacy Policy"
+  description="How the Algo Desk streaming tool uses YouTube access: what it reads, what it changes, where it is stored, and how to remove it."
+  noindex
+>
+  <section class="section-padding">
+    <div class="container-narrow">
+      <div class="max-w-2xl space-y-8 text-gray-600 leading-relaxed">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Algo Desk App: Privacy Policy</h1>
+          <p class="text-sm text-gray-500">Last updated: 29 December 2026</p>
+        </div>
+
+        <p>Algo Desk is a small private tool run by Yogesh Tejwani. It starts and stops live streams on his own YouTube channel. It is not offered to the public, and he is the only person who signs in to it.</p>
+
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 mb-3">What it uses</h2>
+          <p class="mb-3">The app uses YouTube API Services. After the channel owner signs in with Google, it can:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>read the channel's name and the status of its live streams;</li>
+            <li>create and schedule live streams, with their title, description and thumbnail;</li>
+            <li>start and end live streams, and delete unlisted test videos.</li>
+          </ul>
+          <p class="mt-3">It does not collect data about viewers or anyone else who watches the channel.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Where it is stored</h2>
+          <p>The Google sign-in token and a short record of the latest stream (its ID, title and time) are kept on the owner's own computer. There is no Algo Desk server or user database.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Sharing</h2>
+          <p>Data from Google is not sold, not used for advertising and not used to train AI models. The app sends the stream's title, status and link to the owner's own Telegram. Its use of data received from Google APIs follows the <a class={link} href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Removing access</h2>
+          <p>Access can be removed at any time on the <a class={link} href="https://myaccount.google.com/connections">Google account connections page</a>. The stored token then stops working. To ask for stored data to be deleted, email the address below.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Related terms</h2>
+          <p>Use of YouTube is covered by the <a class={link} href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a class={link} href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 mb-3">Contact</h2>
+          <p>Yogesh Tejwani, <a class={link} href="mailto:yogesh@anomalies.in">yogesh@anomalies.in</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
